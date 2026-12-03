@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CREATOR OS — AI-Powered Faceless YouTube SaaS Platform</title>
+  <meta name="description" content="BYOK multi-tenant operating system for building, managing, growing, and monetizing faceless YouTube channels and agencies." />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --bg-2: #11151D;
+      --card: #171C26;
+      --border: #272E3A;
+      --text: #F5F7FA;
+      --muted: #929BAA;
+      --accent: #B8A0FF;
+      --mint: #73D7C1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,13,18,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), var(--mint));
+      color: #0B0D12; display: grid; place-items: center; font-weight: 800; font-size: 12px;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: opacity .15s;
+    }
+    .btn-primary { background: var(--accent); color: #0B0D12; }
+    .btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
+    .btn:hover { opacity: 0.9; }
+    .hero { text-align: center; padding: 76px 0 64px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(184,160,255,0.35); background: rgba(184,160,255,0.1);
+      color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.15; margin: 0 auto 16px; max-width: 780px; }
+    .lead { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-alt { background: var(--bg-2); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .eyebrow { color: var(--mint); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tabs { display: inline-flex; gap: 6px; background: var(--bg-2); border: 1px solid var(--border); padding: 4px; border-radius: 8px; }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted); padding: 7px 14px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--card); color: var(--text); }
+    .price { font-size: 26px; font-weight: 700; margin: 10px 0; }
+    ul { padding-left: 18px; color: var(--muted); font-size: 13px; }
+    li { margin-bottom: 6px; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--muted); font-size: 12px; }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">CO</div><span>CREATOR OS</span></div>
+      <nav class="nav-links">
+        <a href="#workflow">Workflow</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="#byok">BYOK AI</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary" href="/">Launch App →</a>
+    </div>
+  </header>
+
+  <section class="container hero">
+    <span class="pill">BYOK Multi-Tenant YouTube Automation SaaS</span>
+    <h1>Build, Manage &amp; Scale Faceless YouTube Channels in One OS.</h1>
+    <p class="lead">
+      Niche research, competitor gaps, retention-engineered scripts, 1280×720 thumbnails, voiceovers,
+      YouTube SEO, client approvals, and Bring-Your-Own-Key multi-model AI orchestration.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="/">Start Free Workspace</a>
+      <a class="btn btn-outline" href="/ai-studio">Configure BYOK Providers</a>
+    </div>
+  </section>
+
+  <section id="workflow" class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">13-Stage Workflow</span>
+      <h2 style="margin:6px 0 24px;">Every Studio You Need Under One Roof</h2>
+      <div class="grid">
+        <div class="card"><h3>Channel Strategy</h3><p>Niche/sub-niche reports, public YouTube competitor lookup, positioning builder &amp; 10 viral frameworks.</p></div>
+        <div class="card"><h3>Script Studio</h3><p>8-category hook scoring, transcript structural mining, autosave editor, version snapshots &amp; TXT/DOCX/PDF export.</p></div>
+        <div class="card"><h3>Thumbnail Studio</h3><p>A/B visual concepts, 9 style presets, external image provider support, 1280×720 Canvas export &amp; CTR review.</p></div>
+        <div class="card"><h3>Production &amp; Voiceover</h3><p>Scene-by-scene B-roll planner, editing templates, OpenAI/ElevenLabs/Google TTS &amp; browser speech audition.</p></div>
+        <div class="card"><h3>Growth &amp; Monetization</h3><p>SEO metadata, publishing calendar, Google OAuth + YouTube Analytics sync, sponsorships, affiliates &amp; funnels.</p></div>
+        <div class="card"><h3>Agency Operations</h3><p>Client roster, channel mapping, 5-tier RBAC, deliverable approval workflows, comments &amp; client report exports.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspaces" class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <span class="eyebrow">Multi-Tenant Architecture</span>
+          <h2 style="margin:6px 0 0;">Creator &amp; Agency Workspaces</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('creator', this)">Creator Workspace</button>
+          <button class="tab-btn" onclick="showTab('agency', this)">Agency Workspace</button>
+        </div>
+      </div>
+      <div id="tab-creator" class="card">
+        <h3>Creator Workspace — Built for Solo Faceless Channels</h3>
+        <ul>
+          <li>Manage personal channels, video ideas, scripts, thumbnails, and upload schedules.</li>
+          <li>Connect your own AI keys (Gemini, OpenAI, Claude, DeepSeek, Groq) with encrypted server-side storage.</li>
+          <li>All manual tools work 100% independently even before connecting an AI key.</li>
+        </ul>
+      </div>
+      <div id="tab-agency" class="card" style="display:none;">
+        <h3>Agency Workspace — Built for Multi-Client Teams</h3>
+        <ul>
+          <li>Organize multiple clients and assign multiple YouTube channels per client.</li>
+          <li>Role-based permissions: Owner, Admin, Manager, Editor, and Viewer.</li>
+          <li>Manager/Admin approval queues, threaded review comments, freelancer tasks, and Markdown client reports.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="byok" class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">Security &amp; BYOK Gateway</span>
+      <h2 style="margin:6px 0 14px;">AES-256-GCM Encrypted Credentials &amp; Explicit Consent</h2>
+      <p style="color:var(--muted);max-width:720px;font-size:14px;">
+        Provider API secrets never touch frontend code or browser storage. Test keys safely before use,
+        route tasks to fast or flagship models, track estimated token spend, and require explicit user confirmation
+        before any backup provider switch.
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <span class="eyebrow">Plans</span>
+      <h2 style="margin:6px 0 24px;">Scalable Tiers (Configurable in Admin)</h2>
+      <div class="grid">
+        <div class="card"><h3>Free</h3><div class="price">$0/mo</div><ul><li>1 channel workspace</li><li>100 monthly AI credits</li><li>Manual studios included</li></ul></div>
+        <div class="card"><h3>Creator</h3><div class="price">$29/mo</div><ul><li>Up to 3 channels</li><li>Full Script &amp; Thumbnail studios</li><li>Calendar &amp; SEO tools</li></ul></div>
+        <div class="card"><h3>Pro</h3><div class="price">$79/mo</div><ul><li>Up to 10 channels</li><li>Multi-model BYOK routing</li><li>Voiceover &amp; Automation workflows</li></ul></div>
+        <div class="card"><h3>Agency</h3><div class="price">$199/mo</div><ul><li>Up to 50 channels</li><li>Clients, RBAC &amp; approvals</li><li>Client reporting &amp; team roles</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>CREATOR OS — AI-Powered Faceless YouTube SaaS Platform</footer>
+
+  <script>
+    function showTab(mode, btn) {
+      document.getElementById('tab-creator').style.display = mode === 'creator' ? 'block' : 'none';
+      document.getElementById('tab-agency').style.display = mode === 'agency' ? 'block' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

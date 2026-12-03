@@ -42,7 +42,7 @@ export async function GET() {
   }
 
   return NextResponse.json({
-    credits: credits || { total_credits: 100, used_credits: 0 },
+    credits: credits || { total_credits: 25000, used_credits: 0 },
     monthlyLimitUsd: access.workspace.monthly_spend_limit_usd,
     spendingProtectionEnabled: access.workspace.spending_protection_enabled,
     dailySpendUsd: Number(dailySpend.toFixed(6)),

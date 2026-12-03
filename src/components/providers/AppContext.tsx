@@ -70,7 +70,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [selectionMode, setSelectionMode] = useState<ModelSelectionMode>("auto");
   const [preferredProvider, setPreferredProvider] = useState<string>("");
   const [preferredModel, setPreferredModel] = useState<string>("");
-  const [credits, setCredits] = useState({ total_credits: 100, used_credits: 0 });
+  const [credits, setCredits] = useState({ total_credits: 25000, used_credits: 0 });
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
   const [commandOpen, setCommandOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);

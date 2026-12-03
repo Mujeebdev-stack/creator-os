@@ -142,7 +142,7 @@ export async function getConfiguredTextCandidates(
       chosenModel = def.models.find((m) => m.tier === "flagship")?.id ?? def.defaultModel;
     } else if (selectionMode === "auto") {
       chosenModel =
-        def.models.find((m) => m.tier === preferredTier)?.id ?? cfg?.default_model ?? def.defaultModel;
+        cfg?.default_model || def.models.find((m) => m.tier === preferredTier)?.id || def.defaultModel;
     }
 
     if (preferredProvider === def.slug && preferredModel) {

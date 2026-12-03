@@ -32,8 +32,8 @@ export const DEFAULT_SUBSCRIPTION_PLANS: SubscriptionPlanRecord[] = [
     id: "plan-creator",
     plan_code: "creator",
     display_name: "Creator",
-    monthly_price_usd: 29,
-    monthly_price_pkr: 8100,
+    monthly_price_usd: 0,
+    monthly_price_pkr: 0,
     max_channels: 3,
     monthly_ai_credits: 1000,
     features: [
@@ -51,8 +51,8 @@ export const DEFAULT_SUBSCRIPTION_PLANS: SubscriptionPlanRecord[] = [
     id: "plan-pro",
     plan_code: "pro",
     display_name: "Pro",
-    monthly_price_usd: 79,
-    monthly_price_pkr: 22000,
+    monthly_price_usd: 0,
+    monthly_price_pkr: 0,
     max_channels: 10,
     monthly_ai_credits: 5000,
     features: [
@@ -70,8 +70,8 @@ export const DEFAULT_SUBSCRIPTION_PLANS: SubscriptionPlanRecord[] = [
     id: "plan-agency",
     plan_code: "agency",
     display_name: "Agency",
-    monthly_price_usd: 199,
-    monthly_price_pkr: 55500,
+    monthly_price_usd: 0,
+    monthly_price_pkr: 0,
     max_channels: 50,
     monthly_ai_credits: 25000,
     features: [

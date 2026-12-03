@@ -115,8 +115,8 @@ export default function AdminPage() {
                       postAction({
                         action: "update_plan",
                         plan_code: p.plan_code,
-                        monthly_price_usd: Number(fd.get("usd")),
-                        monthly_price_pkr: Number(fd.get("pkr")),
+                        monthly_price_usd: p.monthly_price_usd,
+                        monthly_price_pkr: p.monthly_price_pkr,
                         max_channels: Number(fd.get("channels")),
                         monthly_ai_credits: Number(fd.get("credits")),
                         is_active: p.is_active
@@ -124,14 +124,6 @@ export default function AdminPage() {
                     }}
                     className="grid grid-cols-2 gap-2"
                   >
-                    <div>
-                      <span className="text-[10px] text-[var(--text-secondary)]">USD / mo</span>
-                      <Input name="usd" type="number" step="0.01" defaultValue={p.monthly_price_usd} />
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-[var(--text-secondary)]">PKR / mo</span>
-                      <Input name="pkr" type="number" step="1" defaultValue={p.monthly_price_pkr} />
-                    </div>
                     <div>
                       <span className="text-[10px] text-[var(--text-secondary)]">Max Channels</span>
                       <Input name="channels" type="number" defaultValue={p.max_channels} />

@@ -108,7 +108,7 @@ export async function POST(
   if (collection === "channels") {
     const db = await readDb();
     const sub = db.subscriptions.find((s) => s.workspace_id === access.workspace.id);
-    const plan = db.subscription_plans.find((p) => p.plan_code === (sub?.plan_code || "free"));
+    const plan = db.subscription_plans.find((p) => p.plan_code === (sub?.plan_code || "agency"));
     const activeChannels = db.channels.filter(
       (c) => c.workspace_id === access.workspace.id && !c.deleted_at
     );

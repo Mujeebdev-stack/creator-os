@@ -363,7 +363,7 @@ function createInitialDbState(): DatabaseState {
           {
             id: crypto.randomUUID(),
             workspace_id: demoWsId,
-            plan_code: "pro",
+            plan_code: "agency",
             billing_provider: "none",
             external_customer_id: null,
             external_subscription_id: null,
@@ -379,7 +379,7 @@ function createInitialDbState(): DatabaseState {
           {
             id: crypto.randomUUID(),
             workspace_id: demoWsId,
-            total_credits: 5000,
+            total_credits: 25000,
             used_credits: 0,
             reset_at: new Date(Date.now() + 30 * 86400000).toISOString(),
             updated_at: now

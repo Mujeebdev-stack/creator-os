@@ -90,7 +90,7 @@ export async function POST(req: Request) {
       db.subscriptions.push({
         id: crypto.randomUUID(),
         workspace_id: workspaceId,
-        plan_code: "free",
+        plan_code: "agency",
         billing_provider: "none",
         external_customer_id: null,
         external_subscription_id: null,
@@ -102,7 +102,7 @@ export async function POST(req: Request) {
       db.usage_credits.push({
         id: crypto.randomUUID(),
         workspace_id: workspaceId,
-        total_credits: 100,
+        total_credits: 25000,
         used_credits: 0,
         reset_at: new Date(Date.now() + 30 * 86400000).toISOString(),
         updated_at: now

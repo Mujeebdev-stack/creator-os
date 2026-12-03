@@ -17,7 +17,6 @@ import {
   Tv,
   Workflow
 } from "lucide-react";
-import { DEFAULT_SUBSCRIPTION_PLANS } from "@/lib/db/seed";
 
 const WORKFLOW_PILLARS = [
   { icon: TrendingUp, title: "Niche & Competitor Intelligence", desc: "Sub-niche discovery, public YouTube Data API v3 competitor patterns, and honest estimates with zero fabricated CPM/RPM." },
@@ -45,7 +44,6 @@ const FAQS = [
 
 export function MarketingSite() {
   const [wsMode, setWsMode] = useState<"creator" | "agency">("creator");
-  const [currency, setCurrency] = useState<"USD" | "PKR">("USD");
 
   return (
     <div className="min-h-screen bg-[#0B0D12] text-[#F5F7FA]">
@@ -61,7 +59,6 @@ export function MarketingSite() {
             <a href="#workflow" className="hover:text-[#F5F7FA]">Workflow</a>
             <a href="#workspaces" className="hover:text-[#F5F7FA]">Creator vs Agency</a>
             <a href="#byok" className="hover:text-[#F5F7FA]">BYOK AI Gateway</a>
-            <a href="#pricing" className="hover:text-[#F5F7FA]">Pricing</a>
             <a href="#faq" className="hover:text-[#F5F7FA]">FAQ</a>
           </nav>
           <div className="flex items-center gap-2">
@@ -265,60 +262,26 @@ export function MarketingSite() {
           </div>
         </section>
 
-        {/* Pricing */}
-        <section id="pricing" className="mx-auto max-w-6xl px-4 py-16">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B8A0FF]">
-                Configurable SaaS Plans
+        {/* Included Agency Access */}
+        <section className="mx-auto max-w-6xl px-4 py-14">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-[#73D7C1]/30 bg-[#171C26] p-6">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#73D7C1]">
+                Agency Tier Unlocked by Default
               </p>
-              <h2 className="mt-1 text-2xl font-semibold">Transparent Tiers (USD &amp; PKR)</h2>
+              <h2 className="text-xl font-semibold">
+                Full Creator &amp; Agency Workspace Included
+              </h2>
+              <p className="text-xs text-[#929BAA]">
+                Up to 50 YouTube channels, 25,000 monthly AI credits, client approvals, team RBAC, and all BYOK studios active from day one.
+              </p>
             </div>
-            <div className="flex rounded-lg border border-[#272E3A] bg-[#11151D] p-1 text-xs">
-              {(["USD", "PKR"] as const).map((cur) => (
-                <button
-                  key={cur}
-                  type="button"
-                  onClick={() => setCurrency(cur)}
-                  className={`rounded-md px-3 py-1 font-medium ${
-                    currency === cur ? "bg-[#171C26] text-[#F5F7FA]" : "text-[#929BAA]"
-                  }`}
-                >
-                  {cur}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {DEFAULT_SUBSCRIPTION_PLANS.map((plan) => (
-              <div
-                key={plan.plan_code}
-                className="flex flex-col justify-between rounded-lg border border-[#272E3A] bg-[#171C26] p-5"
-              >
-                <div>
-                  <h3 className="text-sm font-semibold">{plan.display_name}</h3>
-                  <p className="mt-2 text-2xl font-bold">
-                    {currency === "USD"
-                      ? `$${plan.monthly_price_usd}/mo`
-                      : `PKR ${plan.monthly_price_pkr.toLocaleString()}/mo`}
-                  </p>
-                  <ul className="mt-4 space-y-2 text-xs text-[#929BAA]">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#73D7C1]" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  href="/"
-                  className="mt-5 inline-flex items-center justify-center rounded-md border border-[#272E3A] bg-[#11151D] px-3 py-2 text-xs font-semibold hover:border-[#B8A0FF]/60"
-                >
-                  Get Started
-                </Link>
-              </div>
-            ))}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-md bg-[#B8A0FF] px-5 py-2.5 text-xs font-semibold text-[#0B0D12] hover:opacity-90"
+            >
+              Launch Workspace <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </section>
 

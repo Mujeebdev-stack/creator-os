@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { User, Users, CreditCard, Server, Trash2, UserPlus, CheckCircle2 } from "lucide-react";
+import { User, Users, Server, Trash2, UserPlus, CheckCircle2, Layers } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { useApp } from "@/components/providers/AppContext";
-import { formatCurrency } from "@/lib/utils";
 import {
   AlertBanner,
   Badge,
@@ -126,8 +125,8 @@ export default function SettingsPage() {
 
   return (
     <AppShell
-      title="Settings, Team & Billing"
-      description="Manage user profile, role-based workspace invitations, configurable subscription plans, and environment integrations."
+      title="Settings, Team & Plans"
+      description="Manage user profile, role-based workspace invitations, active workspace plans, and environment integrations."
     >
       <div className="space-y-5">
         <Tabs
@@ -136,7 +135,7 @@ export default function SettingsPage() {
           items={[
             { id: "profile", label: "Profile" },
             { id: "team", label: "Team & Permissions", count: members.length },
-            { id: "billing", label: "Subscriptions & Billing" },
+            { id: "billing", label: "Workspace Plan" },
             { id: "integrations", label: "System & Integrations" }
           ]}
         />
@@ -299,8 +298,8 @@ export default function SettingsPage() {
           <div className="space-y-4">
             <AlertBanner
               tone="info"
-              title="Dynamic Plan Pricing & Multi-Gateway Ready"
-              message="Plan prices and limits are configured in the Admin Panel. Supports Stripe (when configured) and Pakistan-friendly payment adapters (PayFast / JazzCash / Manual Invoice)."
+              title="Agency Tier Activated by Default"
+              message="All workspaces unlock Agency limits (up to 50 channels and 25,000 monthly AI credits) with no subscription checkout required."
             />
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {billing.plans.map((plan) => {
@@ -310,14 +309,11 @@ export default function SettingsPage() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <h3 className="text-sm font-semibold">{plan.display_name}</h3>
-                        {isCurrent && <Badge variant="mint">Current</Badge>}
+                        {isCurrent && <Badge variant="mint">Active</Badge>}
                       </div>
-                      <div>
-                        <p className="text-2xl font-bold">{formatCurrency(plan.monthly_price_usd)}/mo</p>
-                        <p className="text-[11px] text-[var(--text-secondary)]">
-                          {formatCurrency(plan.monthly_price_pkr, "PKR")}/mo
-                        </p>
-                      </div>
+                      <p className="text-xs font-medium text-[#73D7C1]">
+                        {plan.max_channels} channels • {plan.monthly_ai_credits.toLocaleString()} AI credits/mo
+                      </p>
                       <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
                         {plan.features.map((f, i) => (
                           <li key={i} className="flex items-start gap-1.5">
@@ -335,19 +331,9 @@ export default function SettingsPage() {
                         onClick={() => handleSelectPlan(plan.plan_code, "none")}
                         className="w-full"
                       >
-                        <CreditCard className="h-3.5 w-3.5" />{" "}
+                        <Layers className="h-3.5 w-3.5" />{" "}
                         {isCurrent ? "Active Plan" : "Activate Plan"}
                       </Button>
-                      {billing.gateways.pakistanBillingEnabled && plan.monthly_price_usd > 0 && !isCurrent && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleSelectPlan(plan.plan_code, "manual_pk")}
-                          className="w-full text-[11px]"
-                        >
-                          Request PK Bank / PayFast Invoice
-                        </Button>
-                      )}
                     </div>
                   </Card>
                 );
